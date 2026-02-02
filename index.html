@@ -1,18 +1,83 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
   <title>My Social Platform</title>
-  <link rel="stylesheet" href="style.css">
+
+  <!-- CSS START -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .post-box {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px;
+      width: 60%;
+      max-width: 300px;
+    }
+
+    button {
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    #posts {
+      max-width: 400px;
+      margin: auto;
+    }
+
+    .post {
+      background: white;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+    }
+  </style>
+  <!-- CSS END -->
 </head>
+
 <body>
 
-  <h1>Welcome to My Social Platform</h1>
+  <h1>My Social Platform</h1>
 
-  <input type="text" id="postInput" placeholder="Write something..." />
-  <button onclick="addPost()">Post</button>
+  <div class="post-box">
+    <input type="text" id="postInput" placeholder="Write something..." />
+    <button onclick="addPost()">Post</button>
+  </div>
 
   <div id="posts"></div>
 
-  <script src="script.js"></script>
+  <!-- JAVASCRIPT START -->
+  <script>
+    function addPost() {
+      let input = document.getElementById("postInput");
+      let text = input.value;
+
+      if (text === "") {
+        alert("Kuch likho pehle 🙃");
+        return;
+      }
+
+      let postDiv = document.createElement("div");
+      postDiv.className = "post";
+      postDiv.innerText = text;
+
+      document.getElementById("posts").appendChild(postDiv);
+      input.value = "";
+    }
+  </script>
+  <!-- JAVASCRIPT END -->
+
 </body>
 </html>
